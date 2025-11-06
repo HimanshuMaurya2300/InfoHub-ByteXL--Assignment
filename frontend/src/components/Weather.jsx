@@ -12,7 +12,7 @@ export default function Weather() {
         setError('');
         setData(null);
         try {
-            const res = await fetch(`/api/weather?city=${encodeURIComponent(city)}`);
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/api/weather?city=${encodeURIComponent(city)}`);
             const json = await res.json();
             if (!res.ok) {
                 setStatus('error');

@@ -8,7 +8,7 @@ export default function Quotes() {
         setStatus('loading');
         setQuote(null);
         try {
-            const res = await fetch('/api/quote');
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/api/quote`);
             const json = await res.json();
             setQuote(json.quote);
             setStatus('done');

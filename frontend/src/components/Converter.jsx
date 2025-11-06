@@ -13,7 +13,7 @@ export default function Converter() {
         setError('');
         setResult(null);
         try {
-            const res = await fetch(`/api/convert?amount=${amount}&to=${to}`);
+            const res = await fetch(`${import.meta.env.VITE_API_URL}/api/convert?amount=${amount}&to=${to}`);
             const json = await res.json();
             if (!res.ok) {
                 setStatus('error');
